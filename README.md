@@ -4,6 +4,10 @@ ResumeCraft is a professional, premium Resume Generator Web Application designed
 
 ---
 
+🚀 Live Demo Hosted URL:
+
+📂 GitHub Repository Repository URL:https://github.com/Lakshmikanthmanibolu/Resume_Builder
+
 ## 📸 Interface Showcases
 
 ### User Dashboard (Managing Resumes)
