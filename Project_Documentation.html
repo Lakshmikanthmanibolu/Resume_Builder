@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeCraft — Project Technology & Architecture Manual</title>
+  <!-- Load Tailwind CSS via CDN for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;850&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+        color: black !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen py-12 px-6 sm:px-12">
+
+  <!-- Top Floating Menu (Hidden during print) -->
+  <div class="max-w-4xl mx-auto mb-8 flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-200 no-print">
+    <div class="flex items-center space-x-2">
+      <span class="text-xl">🎯</span>
+      <span class="font-bold text-slate-900">ResumeCraft Manual</span>
+    </div>
+    <button 
+      onclick="window.print()" 
+      class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold shadow-md hover:scale-[1.02] active:scale-95 transition-all flex items-center space-x-1.5"
+    >
+      <span>Download as PDF</span>
+    </button>
+  </div>
+
+  <!-- Document Body Container -->
+  <article class="max-w-4xl mx-auto bg-white p-8 sm:p-12 rounded-3xl shadow-md border border-slate-200 print-shadow-none">
+    
+    <!-- Title Header -->
+    <header class="border-b border-slate-100 pb-8 mb-10 text-center">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mb-2">ResumeCraft</h1>
+      <p class="text-blue-600 font-semibold uppercase tracking-wider text-xs">MERN Stack Resume Builder & Generator</p>
+      <p class="text-slate-400 text-xs mt-3">Document Version: 1.0.0 • Date: June 2026</p>
+    </header>
+
+    <!-- Project Objective -->
+    <section class="mb-10">
+      <h2 class="text-lg font-bold text-slate-900 border-l-4 border-blue-500 pl-3 mb-4">Project Objective</h2>
+      <p class="text-sm text-slate-600 leading-relaxed text-justify">
+        The core goal of the **ResumeCraft** project is to design and develop a web application that simplifies the resume creation process for candidates. It utilizes full-stack javascript operations (MERN) to collect candidate credentials, present live real-time previews in 4 customizable layouts, save resume history to cloud databases securely, and export selectable, ATS-compliant PDFs.
+      </p>
+    </section>
+
+    <!-- Technologies Table -->
+    <section class="mb-10">
+      <h2 class="text-lg font-bold text-slate-900 border-l-4 border-blue-500 pl-3 mb-4">Technologies Used & Their Purpose</h2>
+      
+      <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold uppercase tracking-wider">
+              <th class="p-4 w-1/4">Technology</th>
+              <th class="p-4 w-1/4">Purpose in Project</th>
+              <th class="p-4 w-1/2">What it Does</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-600">
+            <tr>
+              <td class="p-4 font-bold text-slate-900">React (Vite)</td>
+              <td class="p-4 font-semibold text-blue-600">Frontend Client</td>
+              <td class="p-4 leading-relaxed">Powers the user-facing web app. Using state hooks, it maps form inputs to a live canvas preview in real time and runs dynamic layouts without page reloads.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-slate-900">Node.js & Express.js</td>
+              <td class="p-4 font-semibold text-indigo-600">Backend Server API</td>
+              <td class="p-4 leading-relaxed">Handles client requests. Exposes REST endpoints to create, read, update, and delete resumes, register and login users, and authenticate tokens.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-slate-900">MongoDB & Mongoose</td>
+              <td class="p-4 font-semibold text-green-600">Database Layer</td>
+              <td class="p-4 leading-relaxed">Mongoose models structure user profiles and resume collections. MongoDB Atlas stores this data persistently in JSON-like documents.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-slate-900">Tailwind CSS v3</td>
+              <td class="p-4 font-semibold text-sky-600">UI Styles & Themes</td>
+              <td class="p-4 leading-relaxed">Provides micro-animations, glassmorphism, responsive split views, and light/dark theme adaptions using standard css grid and styling tokens.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-slate-900">react-to-print</td>
+              <td class="p-4 font-semibold text-amber-600">PDF Generator</td>
+              <td class="p-4 leading-relaxed">Coordinates with the browser's native print engine to output the canvas to paper. Preserves crisp vectors, selectable text, and clickable links.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-slate-900">JWT (jsonwebtoken)</td>
+              <td class="p-4 font-semibold text-purple-600">Security Gatekeeper</td>
+              <td class="p-4 leading-relaxed">Signs and encodes cryptographically secure session tokens upon login. Validates user request headers to guarantee data privacy.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-slate-900">bcryptjs</td>
+              <td class="p-4 font-semibold text-red-600">Password Hashing</td>
+              <td class="p-4 leading-relaxed">Automatically hashes passwords using a salt factor of 10 prior to writing database documents. Prevents plain-text credential leaks.</td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-slate-900">Sandbox Database Mode</td>
+              <td class="p-4 font-semibold text-slate-600">Fallback Utility</td>
+              <td class="p-4 leading-relaxed">Custom logic inside database connector. Bypasses MongoDB connect timeouts and maps users/resumes to local memory arrays if database is offline.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Architecture Walkthrough -->
+    <section class="mb-10">
+      <h2 class="text-lg font-bold text-slate-900 border-l-4 border-blue-500 pl-3 mb-4">Systems Architecture</h2>
+      <p class="text-sm text-slate-600 leading-relaxed mb-4">
+        The application is structured into decoupled components that communicate securely:
+      </p>
+      
+      <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 font-mono text-[11px] text-slate-600 space-y-2">
+        <p class="font-bold text-slate-900">[1] USER BROWSER (React Frontend)</p>
+        <p class="pl-4">│── Form Inputs ➔ Triggers Local state updates ➔ Real-time Resume Canvas Preview</p>
+        <p class="pl-4">│── Actions (Save) ➔ Makes HTTP POST/PUT request with Bearer JWT Token</p>
+        <p class="pl-4">│── Actions (PDF) ➔ Invokes react-to-print ➔ Triggers print-media layout style (A4 constraints)</p>
+        <p class="font-bold text-slate-900">[2] EXPRESS API GATEWAY (Node Backend)</p>
+        <p class="pl-4">│── Intercepts routes ➔ Verifies Authorization headers ➔ Decodes JWT profile ID</p>
+        <p class="pl-4">│── Validates request body fields (Name, Email, Phone, Address)</p>
+        <p class="font-bold text-slate-900">[3] MONGODB DATABASE / IN-MEMORY ARRAY STORE</p>
+        <p class="pl-4">│── If DB Connected: Executes queries on MongoDB Atlas Collections</p>
+        <p class="pl-4">│── If DB Offline: Appends/Retrieves variables from global memory instances</p>
+      </div>
+    </section>
+
+    <!-- E2E Feature Breakdowns -->
+    <section class="mb-10">
+      <h2 class="text-lg font-bold text-slate-900 border-l-4 border-blue-500 pl-3 mb-4">Functional Capabilities</h2>
+      <ul class="space-y-3 text-sm text-slate-600 list-disc pl-5">
+        <li><strong>Stateless Authentication</strong>: Register and log in. User sessions persist via storage-managed tokens.</li>
+        <li><strong>Interactive Multi-Step Editor</strong>: Accordion blocks organize credentials. Easily add, edit, and delete dynamic lists for experience timelines and educational benchmarks.</li>
+        <li><strong>Customizer Drawer</strong>: Choose from 4 unique styling layouts (Serif Classic, Sans Minimal, Tech 2-column, and Executive Elegant) and match brand guidelines with custom hexadecimal color selectors.</li>
+        <li><strong>Public Sharing URL</strong>: Public endpoints (`/resume/:id`) fetch resume structures without requiring logged-in accounts, allowing candidates to text or email links directly to recruiters.</li>
+        <li><strong>Light & Dark Interface Toggle</strong>: Toggles body css values, storing preferences inside Client storage.</li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-100 pt-6 mt-12 text-center text-xs text-slate-400">
+      © 2026 ResumeCraft Project. Designed and developed with modern MERN guidelines.
+    </footer>
+
+  </article>
+
+</body>
+</html>
